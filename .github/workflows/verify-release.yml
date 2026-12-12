@@ -1,0 +1,32 @@
+name: Verify npm release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Expected latest version
+        required: true
+        type: string
+permissions: {}
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Check latest on npm
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          actual=$(npm view baseem@latest version --registry=https://registry.npmjs.org)
+          echo "Registry reports baseem@$actual" >> "$GITHUB_STEP_SUMMARY"
+          test "$actual" = "$VERSION"
+      - name: Install and test the public package
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          npm init -y >/dev/null
+          npm install --ignore-scripts --registry=https://registry.npmjs.org baseem
+          node -e "const a=require('node:assert/strict'); a.equal(require('baseem/package.json').version,process.env.VERSION); a.equal(require('baseem')('Hello'),'Hello :)')"
+          node --input-type=module -e "import smile, {scene} from 'baseem'; import assert from 'node:assert/strict'; assert.equal(smile('Hi'),'Hi :)'); assert.equal(typeof scene,'function')"
+          test "$(node_modules/.bin/baseem smile Hello)" = 'Hello :)'
