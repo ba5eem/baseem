@@ -1,7 +1,16 @@
-//jshint esversion: 6
-'use strict';
-
-module.exports = function(str){
-  return str+ ' :)';
-
+"use strict";
+// Keep the original entry point callable even on legacy Node runtimes.
+function smile(str) {
+  return str + " :)";
 }
+module.exports = smile;
+smile.default = smile;
+smile.smile = smile;
+["express", "scene", "feedback"].forEach(function (name) {
+  Object.defineProperty(smile, name, {
+    enumerable: true,
+    get: function () {
+      return require("./dist/index.js")[name];
+    },
+  });
+});

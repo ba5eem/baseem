@@ -1,24 +1,70 @@
 {
   "name": "baseem",
-  "version": "0.1.1",
-  "description": "\"Bringing more Smile into the world!\"",
-  "main": "index.js",
-  "scripts": {
-    "test": "mocha --reporter spec"
-  },
-  "repository": {
-    "type": "git",
-    "url": "\"https://github.com/ba5eem/baseem\""
-  },
-  "keywords": [
-    "baseem"
-  ],
+  "version": "2.0.0",
+  "description": "Expressive type, celebrations and tiny companions for the web and terminal",
+  "license": "MIT",
   "author": "Baseem",
-  "license": "ISC",
-  "engines": {
-    "node": ">=4.2.4"
+  "repository": "github:ba5eem/baseem",
+  "main": "./index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./index.js"
+      }
+    },
+    "./index": "./index.js",
+    "./index.js": "./index.js",
+    "./three": {
+      "import": "./dist/three.mjs",
+      "require": "./dist/three.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "dist"
+  ],
+  "bin": {
+    "baseem": "dist/cli.js"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "tsc --noEmit && tsup src/index.ts src/three.ts src/cli.ts --format esm,cjs --dts --external three --clean && cp src/require.d.cts dist/index.d.ts",
+    "prepack": "npm run build",
+    "test": "node --test tests/api.mjs tests/legacy.mjs",
+    "dev": "vite site",
+    "site": "vite build site --outDir build --base ./",
+    "test:browser": "node tests/browser.mjs",
+    "test:pack": "bash tests/consumer.sh",
+    "check": "npm run build && npm test && npm run site && npm run test:pack && npm run test:browser"
   },
   "devDependencies": {
-    "chai": "^4.1.2"
-  }
+    "@fontsource-variable/dm-sans": "^5",
+    "@fontsource-variable/nunito": "^5",
+    "@types/node": "^22",
+    "@types/three": "^0.180.0",
+    "chai": "^4.5.0",
+    "playwright": "^1.56",
+    "prettier": "^3",
+    "three": "^0.180.0",
+    "tsup": "^8",
+    "typescript": "~5.9.3",
+    "vite": "^7"
+  },
+  "homepage": "https://ba5eem.github.io/baseem/"
 }

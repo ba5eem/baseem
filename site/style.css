@@ -1,0 +1,424 @@
+@import "@fontsource-variable/dm-sans/index.css";
+@import "@fontsource-variable/nunito/index.css";
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #191822;
+  --purple: #7953ea;
+  --line: 2px solid var(--ink);
+  color: var(--ink);
+  background: #fffbf1;
+  font:
+    16px "DM Sans Variable",
+    sans-serif;
+}
+body {
+  margin: auto;
+  width: min(1160px, 89%);
+}
+header,
+nav,
+.brand,
+.git,
+.cta,
+.primary,
+.title,
+#tabs,
+#install {
+  display: flex;
+  align-items: center;
+}
+header,
+.title {
+  justify-content: space-between;
+}
+header {
+  height: 96px;
+}
+a,
+button {
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+nav {
+  gap: 38px;
+}
+nav a:hover,
+summary:hover {
+  color: var(--purple);
+}
+.brand {
+  font: 1000 35px "Nunito Variable";
+  letter-spacing: -2px;
+  gap: 10px;
+}
+i {
+  position: relative;
+  width: 39px;
+  height: 39px;
+  background: #ffdb34;
+  border: 2.6px solid;
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+i:before,
+i:after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+  border-radius: 50%;
+  width: 4px;
+  height: 9px;
+  left: 10px;
+  top: 7px;
+  box-shadow: 11px 0;
+}
+i:after {
+  width: 20px;
+  height: 13px;
+  left: 7px;
+  top: 14px;
+  background: none;
+  box-shadow: none;
+  border-bottom: 3px solid;
+}
+.git,
+.primary,
+#install,
+#tabs button,
+#motion,
+#copy {
+  border: var(--line);
+  border-radius: 14px;
+  padding: 14px 21px;
+  gap: 11px;
+  justify-content: center;
+  background: white;
+}
+.git {
+  padding: 10px 17px;
+  border-radius: 24px;
+  background: none;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  align-items: center;
+  padding: 32px 0 52px;
+}
+.badge {
+  background: #e4d9ff;
+  display: inline-block;
+  border: 1.7px solid;
+  padding: 6px 14px;
+  font-weight: 800;
+  border-radius: 24px;
+  font-size: 14px;
+}
+h1,
+h2,
+h3,
+#sample {
+  font-family: "Nunito Variable", sans-serif;
+  font-weight: 1000;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(54px, 6.55vw, 86px);
+  letter-spacing: -0.065em;
+  line-height: 0.99;
+  margin: 24px 0 0;
+}
+em {
+  font-style: normal;
+  color: var(--purple);
+}
+p {
+  font-size: 19px;
+  line-height: 1.55;
+  max-width: 720px;
+  color: #46434c;
+}
+.hero p {
+  max-width: 480px;
+  margin: 21px 0 30px;
+  font-size: clamp(17px, 1.53vw, 21px);
+}
+.cta {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.primary,
+#install {
+  box-shadow: 3px 4px var(--ink);
+  height: 56px;
+}
+.primary {
+  background: #ffda38;
+  font-weight: 850;
+  font-size: 17px;
+}
+#install {
+  font: 600 15px monospace;
+  gap: 20px;
+}
+.primary:hover,
+#install:hover,
+.git:hover,
+#tabs button:hover {
+  transform: translateY(-2px);
+}
+.art {
+  position: relative;
+  width: 106%;
+  margin-left: -3%;
+}
+img {
+  width: 100%;
+  display: block;
+}
+h2 {
+  font-size: 42px;
+  letter-spacing: -0.055em;
+}
+#playground,
+#docs,
+#story,
+footer {
+  border-top: var(--line);
+  padding: 36px 0 56px;
+}
+#motion {
+  font-size: 14px;
+  border: none;
+  background: none;
+  padding: 10px 0;
+}
+#motion:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 38px;
+  height: 21px;
+  border-radius: 20px;
+  margin-right: 9px;
+  background: radial-gradient(circle at 10px, white 6px, transparent 7px) #666;
+}
+#motion[aria-pressed="true"]:before {
+  background: radial-gradient(circle at 28px, white 6px, transparent 7px)
+    var(--purple);
+}
+#tabs {
+  gap: 10px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+#tabs button {
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  padding: 10px 17px;
+  border-radius: 30px;
+  gap: 8px;
+}
+#tabs button[aria-pressed="true"] {
+  background: #cfbfff;
+  box-shadow: 2px 2px;
+}
+b {
+  font: 1000 18px "Nunito Variable";
+}
+.studio {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  border: var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 4px 5px;
+  background: white;
+}
+.preview {
+  background:
+    radial-gradient(#cebfed 1px, transparent 1.4px) 0 0/20px 20px,
+    #f1eaff;
+  position: relative;
+  min-height: 320px;
+  min-width: 0;
+}
+#stage {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: 20px;
+  text-align: center;
+}
+#sample {
+  font-size: clamp(30px, 5vw, 64px);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+#stage[data-mode="6"] #sample {
+  font: 600 22px monospace;
+}
+small {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+}
+.controls {
+  padding: 24px;
+  border-left: var(--line);
+  display: grid;
+  align-content: center;
+  gap: 16px;
+}
+h3 {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+label {
+  font-weight: 750;
+  font-size: 14px;
+}
+input,
+select {
+  width: 100%;
+  margin: 6px 0 0;
+  font: inherit;
+  padding: 9px;
+  border: 1.5px solid;
+  border-radius: 9px;
+  background: white;
+  accent-color: var(--purple);
+}
+output,
+#copy {
+  float: right;
+}
+.code {
+  grid-column: 1/-1;
+  background: var(--ink);
+  color: white;
+  padding: 20px;
+  min-width: 0;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+#copy {
+  color: var(--ink);
+  padding: 8px 12px;
+  font-size: 14px;
+}
+details {
+  padding: 15px 0;
+  border-bottom: 1px solid #ccc;
+}
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+#story a {
+  text-decoration: underline;
+}
+@media (max-width: 920px) {
+  .hero {
+    grid-template-columns: 56% 44%;
+  }
+  .cta {
+    gap: 10px;
+  }
+  .cta > * {
+    padding: 10px !important;
+    font-size: 14px !important;
+  }
+  .studio {
+    grid-template-columns: 1fr 280px;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    height: auto;
+    padding: 20px 0;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .brand {
+    font-size: 29px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0;
+    font-size: 14px;
+  }
+  .hero {
+    display: block;
+    padding: 28px 0;
+    text-align: center;
+  }
+  .hero p {
+    margin: 20px auto;
+  }
+  .cta {
+    justify-content: center;
+  }
+  .art {
+    width: min(95%, 410px);
+    margin: 20px auto 0;
+  }
+  .studio {
+    display: block;
+  }
+  .controls {
+    border: 0;
+    border-top: var(--line);
+  }
+  h1 {
+    font-size: clamp(38px, 12.6vw, 72px);
+  }
+  h2 {
+    font-size: 30px;
+  }
+  #tabs button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+  #tabs {
+    gap: 7px;
+  }
+  .preview {
+    min-height: 275px;
+  }
+  .code {
+    display: grid;
+  }
+  #copy {
+    justify-self: start;
+  }
+  #motion {
+    font-size: 12px;
+  }
+  #install {
+    gap: 6px;
+  }
+}
